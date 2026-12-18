@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- List: one row per product, one column per warehouse, then Total.
+         The warehouse columns are inserted by the model's _get_view(). -->
+    <record id="warehouse_onhand_report_view_list" model="ir.ui.view">
+        <field name="name">warehouse.onhand.report.list</field>
+        <field name="model">warehouse.onhand.report</field>
+        <field name="arch" type="xml">
+            <list string="On Hand by Warehouse" create="false" edit="false" delete="false">
+                <field name="product_id"/>
+                <field name="company_id" groups="base.group_multi_company" optional="show"/>
+                <field name="total" sum="Total"/>
+            </list>
+        </field>
+    </record>
+
+    <record id="warehouse_onhand_report_view_search" model="ir.ui.view">
+        <field name="name">warehouse.onhand.report.search</field>
+        <field name="model">warehouse.onhand.report</field>
+        <field name="arch" type="xml">
+            <search string="On Hand by Warehouse">
+                <field name="product_id"/>
+                <field name="company_id" groups="base.group_multi_company"/>
+            </search>
+        </field>
+    </record>
+
+    <record id="warehouse_onhand_report_action" model="ir.actions.act_window">
+        <field name="name">On Hand by Warehouse</field>
+        <field name="res_model">warehouse.onhand.report</field>
+        <field name="view_mode">list</field>
+    </record>
+
+    <menuitem id="warehouse_onhand_report_menu"
+              name="On Hand by Warehouse"
+              parent="stock.menu_warehouse_report"
+              action="warehouse_onhand_report_action"
+              sequence="25"/>
+</odoo>
