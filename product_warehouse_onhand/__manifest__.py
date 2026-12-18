@@ -2,6 +2,7 @@
     'name': 'Product On Hand by Warehouse',
     'version': '18.0.1.0.0',
     'category': 'Inventory/Inventory',
+    'author': 'USA Software Technologies',
     'summary': 'View each product’s on-hand quantity by warehouse with a combined total.',
     'description': '''
 Product On Hand by Warehouse provides a consolidated read-only inventory report.
